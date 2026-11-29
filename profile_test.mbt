@@ -187,3 +187,16 @@ test "integer timing fast path keeps both exact bounds and fraction fallback" {
   assert_eq(whole.total_ns, 1000000000000L)
   assert_eq(fraction.total_ns, 1L)
 }
+
+///|
+test "lane attribution stays exact at the signed 32-bit ID boundary" {
+  let source =
+    #|[{"ph":"E","pid":2147483647,"tid":2147483647,"ts":8},{"ph":"X","pid":2147483647,"tid":0,"ts":2,"dur":4,"name":"other"},{"ph":"X","pid":2147483647,"tid":2147483647,"ts":2,"dur":4,"name":"child"},{"ph":"B","pid":2147483647,"tid":2147483647,"ts":0,"name":"outer"}]
+  let profile = @tracegate.profile(@tracegate.parse_json(source))
+  guard profile.lookup("", "outer") is Some(outer) &&
+    profile.lookup("", "other") is Some(other) else {
+    fail("expected separate lanes")
+  }
+  assert_eq(outer.self_ns, 4000L)
+  assert_eq(other.self_ns, 4000L)
+}

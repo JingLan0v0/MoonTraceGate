@@ -8,6 +8,7 @@ convert whole microseconds separately from the decoded fractional part.
 Add complete-event duration in integer picoseconds. Preserve picosecond
 endpoints through structural validation. Sort only begin and end records by
 process, thread, timestamp and index and pair them with a stack per track.
+Process and thread IDs use their validated signed 32-bit range for comparisons.
 Complete events contribute spans directly. Then sort complete spans by
 track, ascending start, descending end and original index. A stack retains
 only the spans that can contain the next positive interval. Round both endpoints

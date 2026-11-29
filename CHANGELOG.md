@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.9 — 2026-11-29
+
+- Compare validated trace lanes using 32-bit IDs.
+
 ## 0.2.8 — 2026-11-29
 
 - Decode short integer trace fields directly.

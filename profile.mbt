@@ -1,7 +1,7 @@
 ///|
 priv struct Span {
-  pid : Int64
-  tid : Int64
+  pid : Int32
+  tid : Int32
   cat : String
   name : String
   start : Int64
@@ -89,8 +89,8 @@ fn parse_event(value : Json, index : Int32) -> Event? raise TraceError {
     raise TraceError("invalid_trace", "duration event name must be nonempty")
   }
   let span = {
-    pid: integer(required(obj, "pid"), "pid", 2147483647.0),
-    tid: integer(required(obj, "tid"), "tid", 2147483647.0),
+    pid: integer(required(obj, "pid"), "pid", 2147483647.0).to_int(),
+    tid: integer(required(obj, "tid"), "tid", 2147483647.0).to_int(),
     cat,
     name,
     start: picoseconds(required(obj, "ts"), "ts", 1000000000000L),
