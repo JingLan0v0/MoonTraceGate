@@ -1,3 +1,8 @@
+# MoonTraceGate 0.2.8 published — 2026-11-29
+
+Published from `65787db1de474ead6bf4fd16929ad076267e9939`. The 3500-event integer trace and the exact decimal boundary produced byte-identical reports. Median local whole-trace CLI time was 251.0 ms before and 250.2 ms after.
+See [acceptance](acceptance.md) for the public download and install checks.
+
 # MoonTraceGate 0.2.7 published — 2026-11-29
 
 Published from `5dbb4f16f4a30e946adc6deb34d4cd57109f6385`. The 64-capture report and an unrequested crossing-span diagnostic matched the old build byte for byte. Only one of 114 group keys per capture needed a summary in that fixture.
