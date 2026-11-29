@@ -1,3 +1,8 @@
+# MoonTraceGate 0.2.7 published — 2026-11-29
+
+Published from `5dbb4f16f4a30e946adc6deb34d4cd57109f6385`. The 64-capture report and an unrequested crossing-span diagnostic matched the old build byte for byte. Only one of 114 group keys per capture needed a summary in that fixture.
+See [acceptance](acceptance.md) for the public download and install checks.
+
 # MoonTraceGate 0.2.6 published — 2026-11-28
 
 Published from `c5348e6f4cccfbc4806d75fc153b3a6036d91e92`. All 20 CLI reports matched the prior release byte for byte, including minimum, maximum, interior and missing-value cases. A regression checks the p95 rank transition between 19 and 20 samples.

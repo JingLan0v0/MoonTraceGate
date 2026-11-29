@@ -1,5 +1,22 @@
 # Acceptance evidence
 
+## Mooncakes 0.2.7 — 2026-11-29
+
+Release source: `5dbb4f16f4a30e946adc6deb34d4cd57109f6385`. [GitHub Actions](https://github.com/JingLan0v0/MoonTraceGate/actions/runs/46270024260) passed on Windows
+and Ubuntu for that commit. All 51 archive files matched the committed
+source. Full Debug, Release and PowerShell checks passed after clean extraction.
+
+The 64-capture report and an unrequested crossing-span diagnostic matched the old build byte for byte. Only one of 114 group keys per capture needed a summary in that fixture.
+
+Mooncakes preflight returned 202 Accepted and publication returned 200 OK.
+The [public version](https://mooncakes.io/docs/JingLan0v0/tracegate@0.2.7) returned HTTP 200. The [public ZIP](https://download.mooncakes.io/user/JingLan0v0/tracegate/0.2.7.zip)
+matches the publisher archive and registry SHA-256 `f72fcb8bb78d0617dff791bc87b281be99ccd12db5543581a44579a1b241ff0e`.
+Registry publication timestamp: 2026-11-29T13:57:00.255260+00:00.
+
+An anonymous consumer installed the exact version from a fresh cache.
+All 51 files matched the public ZIP byte for byte. Both Debug and
+Release passed. The consumer confirmed that an unrequested child still reduces the required parent self time.
+
 ## Mooncakes 0.2.6 — 2026-11-28
 
 Release source: `c5348e6f4cccfbc4806d75fc153b3a6036d91e92`. [GitHub Actions](https://github.com/JingLan0v0/MoonTraceGate/actions/runs/46118847677)
