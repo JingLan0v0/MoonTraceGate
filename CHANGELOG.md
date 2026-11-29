@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.8 — 2026-11-29
+
+- Decode short integer trace fields directly.
+
 ## 0.2.7 — 2026-11-29
 
 - Aggregate only groups requested by a trace series budget.

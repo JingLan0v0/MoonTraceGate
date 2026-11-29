@@ -174,3 +174,16 @@ test "mixed traces pair only the begin and end events across unsorted lanes" {
   assert_eq(outer.self_ns, 5000L)
   assert_eq(other.self_ns, 2000L)
 }
+
+///|
+test "integer timing fast path keeps both exact bounds and fraction fallback" {
+  let source =
+    #|[{"ph":"X","pid":1,"tid":1,"name":"whole","ts":1000000000000,"dur":1000000000},{"ph":"X","pid":1,"tid":2,"name":"fraction","ts":9.99999999999e11,"dur":0.001}]
+  let p = @tracegate.profile(@tracegate.parse_json(source))
+  guard p.lookup("", "whole") is Some(whole) &&
+    p.lookup("", "fraction") is Some(fraction) else {
+    fail("expected both spans")
+  }
+  assert_eq(whole.total_ns, 1000000000000L)
+  assert_eq(fraction.total_ns, 1L)
+}

@@ -13,6 +13,23 @@ fn is_digit(code : Int32) -> Bool {
 }
 
 ///|
+fn short_whole_decimal(units : ArrayView[UInt16]) -> Int64? {
+  // Sixteen decimal digits fit in Int64 without per-digit overflow checks.
+  if units.length() > 16 || (units.length() > 1 && unit_at(units, 0) == 48) {
+    return None
+  }
+  let mut value = 0L
+  for u in units {
+    let code = u.to_int()
+    if !is_digit(code) {
+      return None
+    }
+    value = value * 10L + (code - 48).to_int64()
+  }
+  Some(value)
+}
+
+///|
 /// Decode a nonnegative JSON decimal within bounds. Positive scales can
 /// round to the nearest unit, using the first discarded digit.
 fn bounded_decimal(
@@ -25,6 +42,17 @@ fn bounded_decimal(
     return None
   }
   let units = spelling.code_units()
+  if short_whole_decimal(units) is Some(value) {
+    let mut multiplier = 1L
+    for _ in 0..<scale {
+      multiplier *= 10L
+    }
+    return if value <= limit / multiplier {
+      Some(value * multiplier)
+    } else {
+      None
+    }
+  }
   let negative = unit_at(units, 0) == 45
   let first = if negative { 1 } else { 0 }
   let mut cursor = first
