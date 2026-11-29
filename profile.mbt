@@ -160,8 +160,16 @@ fn span_ns(span : Span) -> Int64 {
 }
 
 ///|
+priv struct GroupTotals {
+  mut count : Int32
+  mut total_ns : Int64
+  mut self_ns : Int64
+  mut max_ns : Int64
+}
+
+///|
 fn finish_span(
-  totals : Map[(String, String), SpanStats],
+  totals : Map[(String, String), GroupTotals],
   frame : Frame,
   groups : Map[(String, String), Bool]?,
 ) -> Unit {
@@ -172,15 +180,14 @@ fn finish_span(
     return
   }
   let self_ns = dur - frame.children_ns
-  totals[key] = match totals.get(key) {
-    Some(prior) =>
-      {
-        count: prior.count + 1,
-        total_ns: prior.total_ns + dur,
-        self_ns: prior.self_ns + self_ns,
-        max_ns: prior.max_ns.max(dur),
-      }
-    None => { count: 1, total_ns: dur, self_ns, max_ns: dur, }
+  match totals.get(key) {
+    Some(group) => {
+      group.count += 1
+      group.total_ns += dur
+      group.self_ns += self_ns
+      group.max_ns = group.max_ns.max(dur)
+    }
+    None => totals[key] = { count: 1, total_ns: dur, self_ns, max_ns: dur, }
   }
 }
 
@@ -200,7 +207,7 @@ fn attribute(
     a.index.compare(b.index)
   })
   let stack : Array[Frame] = []
-  let totals : Map[(String, String), SpanStats] = Map([])
+  let totals : Map[(String, String), GroupTotals] = Map([])
   for span in spans {
     if span.stop == span.start {
       finish_span(totals, { span, duration_ns: 0L, children_ns: 0L, }, groups)
@@ -223,7 +230,12 @@ fn attribute(
   for frame in stack {
     finish_span(totals, frame, groups)
   }
-  totals
+  totals.map((_, group) => {
+    count: group.count,
+    total_ns: group.total_ns,
+    self_ns: group.self_ns,
+    max_ns: group.max_ns,
+  })
 }
 
 ///|

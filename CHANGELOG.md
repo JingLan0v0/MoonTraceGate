@@ -2,7 +2,7 @@
 
 ## 0.2.10 — 2026-11-29
 
-- Initialize each trace summary directly from its first span.
+- Reuse each group accumulator during attribution.
 
 ## 0.2.9 — 2026-11-29
 
