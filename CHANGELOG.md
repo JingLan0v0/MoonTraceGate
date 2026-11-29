@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.10 — 2026-11-29
+
+- Initialize each trace summary directly from its first span.
+
 ## 0.2.9 — 2026-11-29
 
 - Compare validated trace lanes using 32-bit IDs.

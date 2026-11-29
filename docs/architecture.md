@@ -20,7 +20,8 @@ The direct positive child intervals of a node in this containment tree are
 disjoint. Subtracting the sum of their durations once gives the parent's own
 time. Grandchildren contribute to the child interval rather than receiving a
 second subtraction from the parent. Accumulate per exact category/name key
-and keep maxima. Zero-duration markers cannot remove time. The two sorts
+and keep maxima. Seed a group from its first span and add later spans directly.
+Zero-duration markers cannot remove time. The two sorts
 take O(n log n) time and all arrays/maps are O(n). Each group total is bounded
 by 4096 * 10^12 ns and serialized without losing integer precision.
 

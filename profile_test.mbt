@@ -200,3 +200,17 @@ test "lane attribution stays exact at the signed 32-bit ID boundary" {
   assert_eq(outer.self_ns, 4000L)
   assert_eq(other.self_ns, 4000L)
 }
+
+///|
+test "repeated groups merge totals, own time, peak and zero markers" {
+  let source =
+    #|[{"ph":"X","pid":1,"tid":1,"name":"work","ts":0,"dur":5},{"ph":"X","pid":1,"tid":1,"name":"child","ts":1,"dur":1},{"ph":"X","pid":1,"tid":1,"name":"work","ts":5,"dur":3},{"ph":"X","pid":1,"tid":1,"name":"work","ts":8,"dur":0}]
+  let result = @tracegate.profile(@tracegate.parse_json(source))
+  guard result.lookup("", "work") is Some(work) else {
+    fail("expected the merged group")
+  }
+  assert_eq(work.count, 3)
+  assert_eq(work.total_ns, 8000L)
+  assert_eq(work.self_ns, 7000L)
+  assert_eq(work.max_ns, 5000L)
+}

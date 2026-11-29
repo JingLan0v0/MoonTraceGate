@@ -171,18 +171,16 @@ fn finish_span(
   if groups is Some(selected) && !selected.contains(key) {
     return
   }
-  let prior = totals
-    .get(key)
-    .unwrap_or({ count: 0, total_ns: 0L, self_ns: 0L, max_ns: 0L, })
-  totals[key] = {
-    count: prior.count + 1,
-    total_ns: prior.total_ns + dur,
-    self_ns: prior.self_ns + dur - frame.children_ns,
-    max_ns: if dur > prior.max_ns {
-      dur
-    } else {
-      prior.max_ns
-    },
+  let self_ns = dur - frame.children_ns
+  totals[key] = match totals.get(key) {
+    Some(prior) =>
+      {
+        count: prior.count + 1,
+        total_ns: prior.total_ns + dur,
+        self_ns: prior.self_ns + self_ns,
+        max_ns: prior.max_ns.max(dur),
+      }
+    None => { count: 1, total_ns: dur, self_ns, max_ns: dur, }
   }
 }
 

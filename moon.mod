@@ -1,6 +1,6 @@
 name = "JingLan0v0/tracegate"
 
-version = "0.2.9"
+version = "0.2.10"
 
 repository = "https://github.com/JingLan0v0/MoonTraceGate"
 
