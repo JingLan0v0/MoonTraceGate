@@ -163,10 +163,14 @@ fn span_ns(span : Span) -> Int64 {
 fn finish_span(
   totals : Map[(String, String), SpanStats],
   frame : Frame,
+  groups : Map[(String, String), Bool]?,
 ) -> Unit {
   let span = frame.span
   let dur = frame.duration_ns
   let key = (span.cat, span.name)
+  if groups is Some(selected) && !selected.contains(key) {
+    return
+  }
   let prior = totals
     .get(key)
     .unwrap_or({ count: 0, total_ns: 0L, self_ns: 0L, max_ns: 0L, })
@@ -185,6 +189,7 @@ fn finish_span(
 ///|
 fn attribute(
   spans : Array[Span],
+  groups : Map[(String, String), Bool]?,
 ) -> Map[(String, String), SpanStats] raise TraceError {
   spans.sort_by((a, b) => {
     let order = by_lane_and_start(a, b)
@@ -200,13 +205,13 @@ fn attribute(
   let totals : Map[(String, String), SpanStats] = Map([])
   for span in spans {
     if span.stop == span.start {
-      finish_span(totals, { span, duration_ns: 0L, children_ns: 0L, })
+      finish_span(totals, { span, duration_ns: 0L, children_ns: 0L, }, groups)
       continue
     }
     while stack.last() is Some(parent) &&
           (!same_lane(span, parent.span) || span.start >= parent.span.stop) {
       stack.pop() |> ignore
-      finish_span(totals, parent)
+      finish_span(totals, parent, groups)
     }
     let duration_ns = span_ns(span)
     if stack.last() is Some(parent) {
@@ -218,7 +223,7 @@ fn attribute(
     stack.push({ span, duration_ns, children_ns: 0L, })
   }
   for frame in stack {
-    finish_span(totals, frame)
+    finish_span(totals, frame, groups)
   }
   totals
 }
@@ -226,6 +231,14 @@ fn attribute(
 ///|
 /// Analyze synchronous Chrome JSON duration events. Each input is capped at 4096 events.
 pub fn profile(trace : Json) -> Profile raise TraceError {
+  profile_groups(trace, None)
+}
+
+///|
+fn profile_groups(
+  trace : Json,
+  groups : Map[(String, String), Bool]?,
+) -> Profile raise TraceError {
   let value = match trace {
     Object(obj) => required(obj, "traceEvents")
     _ => trace
@@ -249,5 +262,5 @@ pub fn profile(trace : Json) -> Profile raise TraceError {
     }
   }
   pair_spans(events, spans)
-  { totals: attribute(spans), spans: spans.length(), skipped, }
+  { totals: attribute(spans, groups), spans: spans.length(), skipped, }
 }

@@ -187,3 +187,25 @@ test "p95 scans the maximum for 19 samples but uses an interior rank for 20" {
   assert_eq(report.get("status"), Some(Json::string("fail")))
   assert_eq(row.get("candidate_ns"), Some(Json::null()))
 }
+
+///|
+test "unrequested child spans still reduce a requested parent's self time" {
+  let src =
+    #|[{"ph":"X","pid":1,"tid":1,"name":"parent","ts":0,"dur":8},{"ph":"X","pid":1,"tid":1,"name":"child","ts":2,"dur":3}]
+  let trace = @tracegate.parse_json(src)
+  let samples = Json::array([trace, trace, trace])
+  let policy =
+    #|{"rules":[{"name":"parent","metric":"self_ns","limit_ns":5000}]}
+  guard @tracegate.check_series(samples, samples, @tracegate.parse_json(policy))
+    is Object(report) &&
+    report.get("rules") is Some(Array(rows)) &&
+    rows[0] is Object(row) else {
+    fail("expected report")
+  }
+  assert_eq(report.get("status"), Some(Json::string("pass")))
+  assert_eq(row.get("candidate_ns"), Some(Json::number(5000.0)))
+  guard @tracegate.profile(trace).lookup("", "child") is Some(child) else {
+    fail("public profile still returns all groups")
+  }
+  assert_eq(child.total_ns, 3000L)
+}

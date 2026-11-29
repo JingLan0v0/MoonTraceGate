@@ -3,6 +3,7 @@ fn measure_samples(
   input : Json,
   label : String,
   rules : Array[Rule],
+  groups : Map[(String, String), Bool],
 ) -> (Array[Array[Int64?]], Int32) raise TraceError {
   guard input is Array(samples) &&
     samples.length() >= 3 &&
@@ -14,7 +15,7 @@ fn measure_samples(
   }
   let measurements : Array[Array[Int64?]] = rules.map(_ => [])
   for i, trace in samples {
-    let captured = profile(trace) catch {
+    let captured = profile_groups(trace, Some(groups)) catch {
       TraceError(code, detail) =>
         raise TraceError(
           code,
@@ -77,9 +78,15 @@ pub fn check_series(
     raise TraceError("invalid_input", "percentile must be in 1..100")
   }
   let rules = read_rules(required(options, "rules"))
-  let (previous, baseline_count) = measure_samples(baseline, "baseline", rules)
+  let groups : Map[(String, String), Bool] = Map([])
+  for rule in rules {
+    groups[(rule.cat, rule.name)] = true
+  }
+  let (previous, baseline_count) = measure_samples(
+    baseline, "baseline", rules, groups,
+  )
   let (current, candidate_count) = measure_samples(
-    candidate, "candidate", rules,
+    candidate, "candidate", rules, groups,
   )
   let mut passed = true
   let reports = rules.mapi((index, rule) => {

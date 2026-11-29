@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.7 — 2026-11-29
+
+- Aggregate only groups requested by a trace series budget.
+
 ## 0.2.6 — 2026-11-28
 
 - Select minimum and maximum percentile ranks in one pass without allocating a sorted copy.
