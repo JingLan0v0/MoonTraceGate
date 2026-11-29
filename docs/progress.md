@@ -1,3 +1,8 @@
+# MoonTraceGate 0.2.9 published — 2026-11-29
+
+Published from `1a4957c0fe3f2abdcbee95c2b594f6f4c44382e3`. The 3,500-event cross-lane report, including the maximum signed 32-bit ID, was byte-identical. Median local CLI time was 208.2 ms before and 204.8 ms after.
+See [acceptance](acceptance.md) for the public download and install checks.
+
 # MoonTraceGate 0.2.8 published — 2026-11-29
 
 Published from `65787db1de474ead6bf4fd16929ad076267e9939`. The 3500-event integer trace and the exact decimal boundary produced byte-identical reports. Median local whole-trace CLI time was 251.0 ms before and 250.2 ms after.
