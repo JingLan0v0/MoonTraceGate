@@ -1,3 +1,9 @@
+# MoonTraceGate 0.2.11 published — 2026-11-30
+
+Published from `87e8fb83ad14c658114b5038e36beaf17130342a`. The 3,500-event trace produced identical CLI output. The fractional rollover fixture still measured 1 ns. Whole-CLI medians were 222.3 ms before and 226.5 ms after over nine runs per build.
+Public ZIP and installation were independently verified on 2026-11-30.
+See [acceptance](acceptance.md) for details.
+
 # MoonTraceGate 0.2.10 published — 2026-11-29
 
 Published from `5b92da1e99c68d5078a9ca5a370c7e9a32a17ce5`. The 3,500-event repeated-group and unique-group reports matched the prior build. The repeated-group core benchmark (80 profiles of 2,400 events) had median times of 220.4 ms before and 213.4 ms after. Whole-CLI medians were 199.6 ms and 200.9 ms.

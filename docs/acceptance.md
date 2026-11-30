@@ -1,5 +1,21 @@
 # Acceptance evidence
 
+## Mooncakes 0.2.11 — 2026-11-30
+
+Release source: `87e8fb83ad14c658114b5038e36beaf17130342a`. [GitHub Actions](https://github.com/JingLan0v0/MoonTraceGate/actions/runs/46410140221) passed
+on Windows and Ubuntu for this exact commit. The release archive was compared
+to the committed source and passed both build modes and PowerShell smoke after
+clean extraction. The 3,500-event trace produced identical CLI output. The fractional rollover fixture still measured 1 ns. Whole-CLI medians were 222.3 ms before and 226.5 ms after over nine runs per build.
+
+Mooncakes preflight returned 202 Accepted and publication returned 200 OK.
+The [public version](https://mooncakes.io/docs/JingLan0v0/tracegate@0.2.11) returned HTTP 200, and the [public ZIP](https://download.mooncakes.io/user/JingLan0v0/tracegate/0.2.11.zip)
+matched the local publisher archive and registry SHA-256 `b64cd91ace0829b237172e97a0c5621aebe62fc3a12102ba0bb91d26b858d486`.
+Registry timestamp: 2026-11-30T11:32:55.575115+00:00.
+
+On 2026-11-30, an independent project installed the exact package using a new
+anonymous registry cache. All 51 installed files matched the public
+ZIP byte for byte. Both Debug and Release passed. The installed regression verified whole timestamps and durations at their bounds and a 1 ns fractional rollover.
+
 ## Mooncakes 0.2.10 — 2026-11-29
 
 Release source: `5b92da1e99c68d5078a9ca5a370c7e9a32a17ce5`. [GitHub Actions](https://github.com/JingLan0v0/MoonTraceGate/actions/runs/46272961470) passed
