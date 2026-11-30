@@ -1,3 +1,9 @@
+# MoonTraceGate 0.2.12 published — 2026-11-30
+
+Published from `04201411c97c4f064bfeb7fb0291a6802a07fea5`. The ordered and reversed 3,500-event traces and equal-start fixture produced byte-identical CLI output against the previous release. The 100-profile local ordered batch medians were 459.1 ms before and 459.4 ms after. Whole-CLI medians for the ordered/reversed comparison were 220.4 ms before and 222.0 ms after.
+Public ZIP and installation were independently verified on 2026-11-30.
+See [acceptance](acceptance.md) for details.
+
 # MoonTraceGate 0.2.11 published — 2026-11-30
 
 Published from `87e8fb83ad14c658114b5038e36beaf17130342a`. The 3,500-event trace produced identical CLI output. The fractional rollover fixture still measured 1 ns. Whole-CLI medians were 222.3 ms before and 226.5 ms after over nine runs per build.
