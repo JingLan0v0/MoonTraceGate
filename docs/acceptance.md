@@ -1,5 +1,21 @@
 # Acceptance evidence
 
+## Mooncakes 0.2.13 — 2026-11-30
+
+Release source: `24da4ac39535817dd10c507026f7a5d24f5d67aa`. [GitHub Actions](https://github.com/JingLan0v0/MoonTraceGate/actions/runs/46413193248) passed
+on Windows and Ubuntu for this exact commit. The release archive was compared
+to the committed source and passed both build modes and PowerShell smoke after
+clean extraction. The previous version accepted constructed timestamps and durations whose decimal text disagreed with their decoded values. The current version rejects them. The 3,000-event fractional trace produced byte-identical CLI output, and the fractional rollover still measured 1 ns. Local CLI medians were 213.4 ms before and 217.9 ms after.
+
+Mooncakes preflight returned 202 Accepted and publication returned 200 OK.
+The [public version](https://mooncakes.io/docs/JingLan0v0/tracegate@0.2.13) returned HTTP 200, and the [public ZIP](https://download.mooncakes.io/user/JingLan0v0/tracegate/0.2.13.zip)
+matched the local publisher archive and registry SHA-256 `72a5bf7a401600f21c007f7ea53f85ca0e7f504283b993dcc54cf9d6acb9448e`.
+Registry timestamp: 2026-11-30T11:53:16.523964+00:00.
+
+On 2026-11-30, an independent project installed the exact package using a new
+anonymous registry cache. All 51 installed files matched the public
+ZIP byte for byte. Both Debug and Release passed. The installed regression checked that inconsistent timing numbers are rejected and valid fractional rollover remains exact.
+
 ## Mooncakes 0.2.12 — 2026-11-30
 
 Release source: `04201411c97c4f064bfeb7fb0291a6802a07fea5`. [GitHub Actions](https://github.com/JingLan0v0/MoonTraceGate/actions/runs/46411315744) passed

@@ -1,3 +1,9 @@
+# MoonTraceGate 0.2.13 published — 2026-11-30
+
+Published from `24da4ac39535817dd10c507026f7a5d24f5d67aa`. The previous version accepted constructed timestamps and durations whose decimal text disagreed with their decoded values. The current version rejects them. The 3,000-event fractional trace produced byte-identical CLI output, and the fractional rollover still measured 1 ns. Local CLI medians were 213.4 ms before and 217.9 ms after.
+Public ZIP and installation were independently verified on 2026-11-30.
+See [acceptance](acceptance.md) for details.
+
 # MoonTraceGate 0.2.12 published — 2026-11-30
 
 Published from `04201411c97c4f064bfeb7fb0291a6802a07fea5`. The ordered and reversed 3,500-event traces and equal-start fixture produced byte-identical CLI output against the previous release. The 100-profile local ordered batch medians were 459.1 ms before and 459.4 ms after. Whole-CLI medians for the ordered/reversed comparison were 220.4 ms before and 222.0 ms after.
