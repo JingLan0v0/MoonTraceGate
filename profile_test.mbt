@@ -214,3 +214,23 @@ test "repeated groups merge totals, own time, peak and zero markers" {
   assert_eq(work.self_ns, 7000L)
   assert_eq(work.max_ns, 5000L)
 }
+
+///|
+test "ordered and reordered equal-start spans keep the same inclusive and self time" {
+  let ordered =
+    #|[{"ph":"X","pid":1,"tid":1,"name":"outer","ts":0,"dur":5},{"ph":"X","pid":1,"tid":1,"name":"child","ts":0,"dur":2},{"ph":"X","pid":1,"tid":1,"name":"marker","ts":0,"dur":0}]
+  let reordered =
+    #|[{"ph":"X","pid":1,"tid":1,"name":"child","ts":0,"dur":2},{"ph":"X","pid":1,"tid":1,"name":"marker","ts":0,"dur":0},{"ph":"X","pid":1,"tid":1,"name":"outer","ts":0,"dur":5}]
+  for source in [ordered, reordered] {
+    let report = @tracegate.profile(@tracegate.parse_json(source))
+    guard report.lookup("", "outer") is Some(outer) &&
+      report.lookup("", "child") is Some(child) &&
+      report.lookup("", "marker") is Some(marker) else {
+      fail("expected all timing groups")
+    }
+    assert_eq(outer.total_ns, 5000L)
+    assert_eq(outer.self_ns, 3000L)
+    assert_eq(child.self_ns, 2000L)
+    assert_eq(marker.total_ns, 0L)
+  }
+}

@@ -192,20 +192,28 @@ fn finish_span(
 }
 
 ///|
+fn attribution_order(a : Span, b : Span) -> Int32 {
+  let order = by_lane_and_start(a, b)
+  if order != 0 {
+    return order
+  }
+  if a.stop != b.stop {
+    return b.stop.compare(a.stop)
+  }
+  a.index.compare(b.index)
+}
+
+///|
 fn attribute(
   spans : Array[Span],
   groups : Map[(String, String), Bool]?,
 ) -> Map[(String, String), SpanStats] raise TraceError {
-  spans.sort_by((a, b) => {
-    let order = by_lane_and_start(a, b)
-    if order != 0 {
-      return order
+  for i in 1..<spans.length() {
+    if attribution_order(spans[i - 1], spans[i]) > 0 {
+      spans.sort_by(attribution_order)
+      break
     }
-    if a.stop != b.stop {
-      return b.stop.compare(a.stop)
-    }
-    a.index.compare(b.index)
-  })
+  }
   let stack : Array[Frame] = []
   let totals : Map[(String, String), GroupTotals] = Map([])
   for span in spans {

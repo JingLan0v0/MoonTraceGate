@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.12 — 2026-11-30
+
+- Skip attribution sorting for traces already in span order.
+
 ## 0.2.11 — 2026-11-30
 
 - Scale whole trace timestamps without per-token division.
