@@ -34,10 +34,10 @@ See [input and report details](docs/format.md). Generate a trace locally via
 `node examples/capture.mjs capture.json` or run the public library sample
 `moon run examples/library --target js`.
 
-Install the verified [Mooncakes 0.2.9 release](https://mooncakes.io/docs/JingLan0v0/tracegate@0.2.9)
+Install the verified [Mooncakes 0.2.10 release](https://mooncakes.io/docs/JingLan0v0/tracegate@0.2.10)
 in your MoonBit project with:
 
-    moon add JingLan0v0/tracegate@0.2.9
+    moon add JingLan0v0/tracegate@0.2.10
 
 Import `JingLan0v0/tracegate` in `moon.pkg`. The source checkout includes
 `examples/library` as a runnable starting point.
