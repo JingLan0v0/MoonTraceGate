@@ -36,7 +36,7 @@ fn integer(
   }
   let decoded = n.to_int64()
   if repr is Some(spelling) &&
-    bounded_decimal(spelling, 0, limit.to_int64()) != Some(decoded) {
+    bounded_decimal(spelling, limit.to_int64()) != Some(decoded) {
     raise TraceError(
       "invalid_input",
       field + " must be a bounded nonnegative integer",
@@ -56,8 +56,7 @@ fn picoseconds(
     raise TraceError("invalid_trace", message)
   }
   if repr is Some(spelling) {
-    guard bounded_decimal(spelling, 6, limit * 1000000L, round_fraction=true)
-      is Some(picos) else {
+    guard bounded_decimal(spelling, limit, to_picoseconds=true) is Some(picos) else {
       raise TraceError("invalid_trace", message)
     }
     return picos

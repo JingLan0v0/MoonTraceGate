@@ -3,7 +3,8 @@
 Normalize synchronous events to integer picosecond (ps) timestamps. For text
 input, scale the original decimal timestamp or duration and round half a
 picosecond up. Short unsigned integer spellings use direct digit decoding
-and the same upper bound. For programmatic JSON numbers without a decimal spelling,
+and check the unscaled bound before converting microseconds to picoseconds.
+For programmatic JSON numbers without a decimal spelling,
 convert whole microseconds separately from the decoded fractional part.
 Add complete-event duration in integer picoseconds. Preserve picosecond
 endpoints through structural validation. Sort only begin and end records by

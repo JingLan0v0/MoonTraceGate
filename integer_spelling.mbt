@@ -30,29 +30,25 @@ fn short_whole_decimal(units : ArrayView[UInt16]) -> Int64? {
 }
 
 ///|
-/// Decode a nonnegative JSON decimal within bounds. Positive scales can
-/// round to the nearest unit, using the first discarded digit.
+/// Decode a bounded nonnegative integer, or convert microseconds to
+/// picoseconds by rounding the first discarded digit.
 fn bounded_decimal(
   spelling : String,
-  scale : Int32,
   limit : Int64,
-  round_fraction~ : Bool = false,
+  to_picoseconds~ : Bool = false,
 ) -> Int64? {
   if spelling.length() == 0 || spelling.length() > 200000 {
     return None
   }
   let units = spelling.code_units()
   if short_whole_decimal(units) is Some(value) {
-    let mut multiplier = 1L
-    for _ in 0..<scale {
-      multiplier *= 10L
+    if value > limit {
+      return None
     }
-    return if value <= limit / multiplier {
-      Some(value * multiplier)
-    } else {
-      None
-    }
+    return Some(if to_picoseconds { value * 1000000L } else { value })
   }
+  let scale = if to_picoseconds { 6 } else { 0 }
+  let scaled_limit = if to_picoseconds { limit * 1000000L } else { limit }
   let negative = unit_at(units, 0) == 45
   let first = if negative { 1 } else { 0 }
   let mut cursor = first
@@ -128,7 +124,7 @@ fn bounded_decimal(
   let integer_digits = whole_digits + exponent + scale - leading_zeros
   let significant_digits = last_nonzero - leading_zeros
   let has_fraction = significant_digits > integer_digits
-  if integer_digits > 19 || (has_fraction && !round_fraction) {
+  if integer_digits > 19 || (has_fraction && !to_picoseconds) {
     return None
   }
   if integer_digits < 0 {
@@ -147,13 +143,13 @@ fn bounded_decimal(
     } else {
       0L
     }
-    if value > (limit - digit) / 10L {
+    if value > (scaled_limit - digit) / 10L {
       return None
     }
     value = value * 10L + digit
   }
   if has_fraction {
-    if value == limit {
+    if value == scaled_limit {
       return None
     }
     if unit_at(units, cursor) == 46 {

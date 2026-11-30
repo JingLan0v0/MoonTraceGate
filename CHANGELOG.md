@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.11 — 2026-11-30
+
+- Scale whole trace timestamps without per-token division.
+
 ## 0.2.10 — 2026-11-29
 
 - Reuse each group accumulator during attribution.
