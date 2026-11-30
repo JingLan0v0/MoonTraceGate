@@ -234,3 +234,36 @@ test "ordered and reordered equal-start spans keep the same inclusive and self t
     assert_eq(marker.total_ns, 0L)
   }
 }
+
+///|
+test "typed timing numbers require the spelling and decoded value to agree" {
+  let source =
+    #|[{"ph":"X","pid":1,"tid":1,"name":"work","ts":0,"dur":1}]
+  let trace = @tracegate.parse_json(source)
+  guard trace is Array(events) && events[0] is Object(event) else {
+    fail("expected one complete event")
+  }
+  for
+    (field, value, spelling) in [
+      ("dur", 1.0, "2"),
+      ("dur", 1.0, "2.0"),
+      ("dur", 1.0, "0e-30"),
+      ("ts", 0.0, "100"),
+      ("ts", 0.0, "1e-3"),
+    ] {
+    let original = event[field]
+    event[field] = Json::number(value, repr=spelling)
+    try @tracegate.profile(trace) |> ignore catch {
+      @tracegate.TraceError(code, _) => assert_eq(code, "invalid_trace")
+    } noraise {
+      _ => fail("accepted an inconsistent " + field + " spelling")
+    }
+    event[field] = original
+  }
+  event["dur"] = Json::number(1.0, repr="1000e-3")
+  let report = @tracegate.profile(trace)
+  guard report.lookup("", "work") is Some(stats) else {
+    fail("expected the matching duration to be accepted")
+  }
+  assert_eq(stats.total_ns, 1000L)
+}

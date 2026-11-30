@@ -35,6 +35,7 @@ fn short_whole_decimal(units : ArrayView[UInt16]) -> Int64? {
 fn bounded_decimal(
   spelling : String,
   limit : Int64,
+  decoded : Double,
   to_picoseconds~ : Bool = false,
 ) -> Int64? {
   if spelling.length() == 0 || spelling.length() > 200000 {
@@ -42,7 +43,7 @@ fn bounded_decimal(
   }
   let units = spelling.code_units()
   if short_whole_decimal(units) is Some(value) {
-    if value > limit {
+    if value > limit || value.to_double() != decoded {
       return None
     }
     return Some(if to_picoseconds { value * 1000000L } else { value })
@@ -114,6 +115,14 @@ fn bounded_decimal(
   }
   if cursor != units.length() {
     return None
+  }
+  if to_picoseconds {
+    // A caller can construct a JSON Number with an unrelated spelling.
+    // Compare with the JSON decoder while keeping exact decimal rounding below.
+    let parsed = @json.parse(spelling) catch { _ => return None }
+    if !(parsed is Number(value, ..) && value == decoded) {
+      return None
+    }
   }
   if first_nonzero < 0 {
     return Some(0L)

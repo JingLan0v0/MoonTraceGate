@@ -3,6 +3,9 @@
 The CLI accepts three JSON files: baseline, candidate, and rules. Use a single
 hyphen as at most one file to read stdin. A trace may be the event array itself
 or an object with a traceEvents array. Additional trace metadata is ignored.
+For a programmatically constructed JSON number, an optional original spelling
+must decode to the supplied numeric value. Timing still uses the exact decimal
+spelling for picosecond rounding when it is available.
 
 ## Trace events
 
